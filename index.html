@@ -1,1153 +1,223 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
-
-  <title>Antivisual Engine</title>
-  <link rel="icon" href="logo.jpg" type="image/gif/png/jpg">
-
-  <!-- GOOGLE FONT -->
-  <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;700&family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
-
-  <!-- FONT AWESOME -->
-  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css"/>
-
-  <style>
-
-    *{
-      margin:0;
-      padding:0;
-      box-sizing:border-box;
-      scroll-behavior:smooth;
-    }
-
-    :root{
-      --bg:#050816;
-      --card:#ffffff08;
-      --border:#ffffff14;
-      --text:#ffffff;
-      --muted:#b8b8b8;
-      --cyan:#00f0ff;
-      --purple:#8b5cf6;
-    }
-
-    body{
-      background:var(--bg);
-      color:var(--text);
-      font-family:'Inter',sans-serif;
-      overflow-x:hidden;
-      position:relative;
-    }
-
-    body::before{
-      content:'';
-      position:fixed;
-      width:500px;
-      height:500px;
-      background:#00f0ff22;
-      top:-120px;
-      left:-120px;
-      filter:blur(120px);
-      z-index:-2;
-      animation:blob1 12s ease-in-out infinite alternate;
-    }
-
-    body::after{
-      content:'';
-      position:fixed;
-      width:500px;
-      height:500px;
-      background:#8b5cf622;
-      bottom:-150px;
-      right:-120px;
-      filter:blur(120px);
-      z-index:-2;
-      animation:blob2 14s ease-in-out infinite alternate;
-    }
-
-    @keyframes blob1{
-      from{
-        transform:translate(0,0) scale(1);
-      }
-      to{
-        transform:translate(60px,40px) scale(1.15);
-      }
-    }
-
-    @keyframes blob2{
-      from{
-        transform:translate(0,0) scale(1);
-      }
-      to{
-        transform:translate(-50px,-40px) scale(1.2);
-      }
-    }
-
-    a{
-      text-decoration:none;
-      color:inherit;
-    }
-
-    img{
-      width:100%;
-      display:block;
-    }
-
-    section{
-      padding:120px 8%;
-      position:relative;
-    }
-
-    /* =========================
-       NAVBAR
-    ========================= */
-
-    .navbar{
-      position:fixed;
-      top:0;
-      left:0;
-      width:100%;
-      z-index:1000;
-      padding:22px 8%;
-      transition:0.4s;
-      backdrop-filter:blur(12px);
-    }
-
-    .navbar.scrolled{
-      background:rgba(5,8,22,0.82);
-      border-bottom:1px solid rgba(255,255,255,0.08);
-    }
-
-    .nav-wrapper{
-      display:flex;
-      justify-content:space-between;
-      align-items:center;
-    }
-
-    .logo{
-      font-family:'Orbitron',sans-serif;
-      font-size:1.5rem;
-      font-weight:700;
-      color:var(--cyan);
-      letter-spacing:2px;
-      animation:logoGlow 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes logoGlow{
-      from{
-        text-shadow:0 0 10px #00f0ff44;
-      }
-      to{
-        text-shadow:0 0 25px #00f0ffaa;
-      }
-    }
-
-    .nav-links{
-      display:flex;
-      gap:35px;
-    }
-
-    .nav-links a{
-      color:#d4d4d4;
-      position:relative;
-      transition:0.3s;
-    }
-
-    .nav-links a::after{
-      content:'';
-      position:absolute;
-      left:0;
-      bottom:-6px;
-      width:0%;
-      height:2px;
-      background:var(--cyan);
-      transition:0.3s;
-    }
-
-    .nav-links a:hover{
-      color:var(--cyan);
-    }
-
-    .nav-links a:hover::after{
-      width:100%;
-    }
-
-    .menu-btn{
-      display:none;
-      font-size:1.7rem;
-      cursor:pointer;
-    }
-
-    /* =========================
-       HERO
-    ========================= */
-
-    .hero{
-      min-height:100vh;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      text-align:center;
-      position:relative;
-      overflow:hidden;
-    }
-
-    .hero-bg{
-      position:absolute;
-      inset:0;
-      z-index:0;
-    }
-
-    .hero-bg img{
-      width:100%;
-      height:100%;
-      object-fit:cover;
-      animation:heroZoom 2s ease-in-out infinite alternate;
-    }
-
-    @keyframes heroZoom{
-      from{
-        transform:scale(1.05);
-      }
-      to{
-        transform:scale(1.15);
-      }
-    }
-
-    .hero-overlay{
-      position:absolute;
-      inset:0;
-      background:
-      linear-gradient(
-        to bottom,
-        rgba(5,8,22,0.4),
-        rgba(5,8,22,0.94)
-      );
-      z-index:1;
-    }
-
-    .hero-content{
-      position:relative;
-      z-index:2;
-      max-width:900px;
-      animation:fadeUp 1.2s ease;
-    }
-
-    .hero-tag{
-      display:inline-block;
-      padding:10px 22px;
-      border-radius:50px;
-      background:#ffffff10;
-      border:1px solid #ffffff18;
-      color:var(--cyan);
-      margin-bottom:30px;
-      backdrop-filter:blur(12px);
-      animation:float 4s ease-in-out infinite;
-    }
-
-    .hero h1{
-      font-size:5.2rem;
-      line-height:1.05;
-      margin-bottom:25px;
-      font-family:'Orbitron',sans-serif;
-      background:linear-gradient(to right,#ffffff,#00f0ff,#8b5cf6);
-      -webkit-background-clip:text;
-      -webkit-text-fill-color:transparent;
-      animation:fadeUp 1.4s ease;
-    }
-
-    .hero p{
-      color:#d4d4d4;
-      line-height:2;
-      font-size:1.08rem;
-      max-width:760px;
-      margin:auto;
-      animation:fadeUp 1.6s ease;
-    }
-
-    .hero-buttons{
-      margin-top:45px;
-      display:flex;
-      justify-content:center;
-      gap:20px;
-      flex-wrap:wrap;
-      animation:fadeUp 1.8s ease;
-    }
-
-    .btn{
-      padding:16px 34px;
-      border-radius:16px;
-      font-weight:600;
-      display:inline-flex;
-      align-items:center;
-      gap:12px;
-      transition:0.4s;
-    }
-
-    .btn-primary{
-      background:linear-gradient(135deg,var(--cyan),var(--purple));
-      color:white;
-      box-shadow:0 10px 40px rgba(0,240,255,0.2);
-    }
-
-    .btn-secondary{
-      background:#ffffff08;
-      border:1px solid #ffffff14;
-      backdrop-filter:blur(12px);
-    }
-
-    .btn:hover{
-      transform:translateY(-8px) scale(1.03);
-    }
-
-    /* =========================
-       SECTION TITLE
-    ========================= */
-
-    .section-title{
-      text-align:center;
-      margin-bottom:70px;
-    }
-
-    .section-title span{
-      color:var(--cyan);
-      letter-spacing:4px;
-      font-size:0.85rem;
-      text-transform:uppercase;
-    }
-
-    .section-title h2{
-      margin-top:15px;
-      font-size:3rem;
-      font-family:'Orbitron',sans-serif;
-    }
-
-    /* =========================
-       GLASS
-    ========================= */
-
-    .glass{
-      background:var(--card);
-      border:1px solid var(--border);
-      backdrop-filter:blur(14px);
-      border-radius:26px;
-    }
-
-    /* =========================
-       FEATURES
-    ========================= */
-
-    .features-grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
-      gap:30px;
-    }
-
-    .feature-card{
-      padding:35px;
-      transition:0.5s;
-      position:relative;
-      overflow:hidden;
-    }
-
-    .feature-card::before{
-      content:'';
-      position:absolute;
-      width:120px;
-      height:120px;
-      background:#00f0ff11;
-      border-radius:50%;
-      top:-40px;
-      right:-40px;
-      transition:0.5s;
-    }
-
-    .feature-card:hover{
-      transform:translateY(-12px);
-      border-color:#00f0ff66;
-    }
-
-    .feature-card:hover::before{
-      transform:scale(1.8);
-    }
-
-    .feature-icon{
-      width:72px;
-      height:72px;
-      border-radius:20px;
-      display:flex;
-      align-items:center;
-      justify-content:center;
-      background:linear-gradient(135deg,#00f0ff22,#8b5cf622);
-      color:var(--cyan);
-      font-size:1.6rem;
-      margin-bottom:25px;
-      animation:float 4s ease-in-out infinite;
-    }
-
-    .feature-card h3{
-      margin-bottom:15px;
-      font-size:1.3rem;
-    }
-
-    .feature-card p{
-      color:var(--muted);
-      line-height:1.9;
-    }
-
-    /* =========================
-       GALLERY
-    ========================= */
-
-    .gallery-grid{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
-      gap:25px;
-    }
-
-    .gallery-item{
-      overflow:hidden;
-      border-radius:24px;
-      position:relative;
-      cursor:pointer;
-    }
-
-    .gallery-item img{
-      transition:0.7s;
-      height:100%;
-      object-fit:cover;
-    }
-
-    .gallery-item:hover img{
-      transform:scale(1.12) rotate(2deg);
-    }
-
-    .gallery-overlay{
-      position:absolute;
-      inset:0;
-      background:linear-gradient(to top,rgba(0,0,0,0.85),transparent);
-      display:flex;
-      align-items:flex-end;
-      padding:25px;
-      opacity:0;
-      transition:0.5s;
-    }
-
-    .gallery-item:hover .gallery-overlay{
-      opacity:1;
-    }
-
-    /* =========================
-       TESTIMONIAL_1
-    ========================= */
-
-    .model{
-      max-width:900px;
-      margin:auto;
-      padding:60px 40px;
-      text-align:center;
-      transition:0.5s;
-    }
-
-    .model{
-      transform:translateY(-8px);
-    }
-
-    .model{
-      width:230px;
-      height:230px;
-      border-radius:50%;
-      object-fit:cover;
-      margin:auto;
-      margin-bottom:25px;
-      border:4px solid var(--cyan);
-      animation:profileGlow 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes profileGlow{
-      from{
-        box-shadow:0 0 20px rgba(200, 3, 3, 0.2);
-      }
-      to{
-        box-shadow:0 0 40px rgba(206, 6, 6, 0.5);
-      }
-    }
-
-    .model p{
-      color:#000000;
-      line-height:1.3;
-      margin-bottom:25px;
-    }
-
-    .model h5{
-      color:var(--cyan);
-      font-size:1rem;
-    }
-
-    /* =========================
-       TESTIMONIAL
-    ========================= */
-
-    .testimonial{
-      max-width:900px;
-      margin:auto;
-      padding:60px 40px;
-      text-align:center;
-      transition:0.5s;
-    }
-
-    .testimonial:hover{
-      transform:translateY(-8px);
-    }
-
-    .founder-img{
-      width:230px;
-      height:230px;
-      border-radius:50%;
-      object-fit:cover;
-      margin:auto;
-      margin-bottom:25px;
-      border:4px solid var(--cyan);
-      animation:profileGlow 3s ease-in-out infinite alternate;
-    }
-
-    @keyframes profileGlow{
-      from{
-        box-shadow:0 0 20px rgba(0,240,255,0.2);
-      }
-      to{
-        box-shadow:0 0 40px rgba(0,240,255,0.5);
-      }
-    }
-
-    .testimonial p{
-      color:#d0d0d0;
-      line-height:1.3;
-      margin-bottom:25px;
-    }
-
-    .testimonial h5{
-      color:var(--cyan);
-      font-size:1rem;
-    }
-
-    /* =========================
-       CONTACT
-    ========================= */
-
-    .contact-wrapper{
-      display:grid;
-      grid-template-columns:repeat(auto-fit,minmax(320px,1fr));
-      gap:40px;
-    }
-
-    .contact-form{
-      padding:40px;
-    }
-
-    .contact-form input,
-    .contact-form textarea{
-      width:100%;
-      background:#ffffff06;
-      border:1px solid #ffffff12;
-      padding:18px;
-      border-radius:14px;
-      color:white;
-      margin-bottom:20px;
-      outline:none;
-      transition:0.3s;
-    }
-
-    .contact-form input:focus,
-    .contact-form textarea:focus{
-      border-color:var(--cyan);
-      box-shadow:0 0 20px rgba(0,240,255,0.15);
-    }
-
-    .contact-form button{
-      width:100%;
-      border:none;
-      padding:18px;
-      border-radius:14px;
-      font-weight:600;
-      background:linear-gradient(135deg,var(--cyan),var(--purple));
-      color:white;
-      cursor:pointer;
-      transition:0.4s;
-    }
-
-    .contact-form button:hover{
-      transform:translateY(-5px);
-    }
-
-    .contact-info{
-      display:flex;
-      flex-direction:column;
-      gap:25px;
-    }
-
-    .contact-box{
-      padding:30px;
-      display:flex;
-      align-items:center;
-      gap:20px;
-      transition:0.4s;
-    }
-
-    .contact-box:hover{
-      transform:translateX(10px);
-      border-color:#00f0ff66;
-    }
-
-    .contact-box i{
-      font-size:1.5rem;
-      color:var(--cyan);
-    }
-
-    /* =========================
-       FOOTER
-    ========================= */
-
-    footer{
-      padding:40px 8%;
-      text-align:center;
-      border-top:1px solid rgba(255,255,255,0.06);
-      color:#9f9f9f;
-    }
-
-    /* =========================
-       ANIMATIONS
-    ========================= */
-
-    @keyframes fadeUp{
-      from{
-        opacity:0;
-        transform:translateY(40px);
-      }
-      to{
-        opacity:1;
-        transform:translateY(0);
-      }
-    }
-
-    @keyframes float{
-      0%{
-        transform:translateY(0px);
-      }
-      50%{
-        transform:translateY(-8px);
-      }
-      100%{
-        transform:translateY(0px);
-      }
-    }
-
-    /* =========================
-       MOBILE
-    ========================= */
-
-    @media(max-width:900px){
-
-      .menu-btn{
-        display:block;
-      }
-
-      .nav-links{
-        position:absolute;
-        top:100%;
-        left:0;
-        width:100%;
-        background:#080b1f;
-        flex-direction:column;
-        align-items:center;
-        padding:30px 0;
-        display:none;
-      }
-
-      .nav-links.active{
-        display:flex;
-      }
-
-      .hero h1{
-        font-size:3rem;
-      }
-
-    }
-
-    @media(max-width:600px){
-
-      section{
-        padding:90px 6%;
-      }
-
-      .hero h1{
-        font-size:2.2rem;
-      }
-
-      .section-title h2{
-        font-size:2rem;
-      }
-
-      .hero-buttons{
-        flex-direction:column;
-      }
-
-      .testimonial{
-        padding:45px 25px;
-      }
-
-      .founder-img{
-        width:100px;
-        height:100px;
-      }
-
-    }
-
-  </style>
-
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#070d1d">
+<title>Antivisual Engine</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap"><style>
+*{box-sizing:border-box}
+body{margin:0;font-family:system-ui,sans-serif;color:#fff9ee;background:#070d1d}
+.scene{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:5rem 1rem;background:radial-gradient(ellipse at 73% 26%,#243657,transparent 58%),linear-gradient(#080d20,#122039 75%,#080e1c)}
+canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
+.scene::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,#070d20ad 0%,#070d2044 48%,transparent 74%),linear-gradient(0deg,#05091499,transparent 32%)}
+.brand{position:absolute;top:clamp(1.25rem,4vw,3rem);left:clamp(1.25rem,5vw,4.5rem);font-size:.8rem;font-weight:750;letter-spacing:.24em}
+.brand span{color:#f7d99b}
+.center{position:relative;width:min(100%,56rem);display:grid;justify-items:center;text-align:center}
+.title{position:absolute;bottom:calc(100% + clamp(1.25rem,4vh,3rem));width:100%;margin:0;font:400 clamp(2.75rem,8vw,7.75rem)/.9 Georgia,serif;letter-spacing:-.065em;text-shadow:0 5px 25px #0009}
+#intro,#greeting{font:400 clamp(2.8rem,9vw,8rem)/1.12 "Great Vibes","Segoe Script","Brush Script MT",cursive;letter-spacing:0;color:#ffe4ac;text-shadow:0 0 26px #edab5666,0 4px 20px #000} @media(max-height:500px){#intro,#greeting{font-size:clamp(2rem,10vh,4.5rem)}} .title em{display:block;font-weight:400;color:#f5d79b}
+button{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;min-height:56px;padding:.85rem 1.45rem;border:1px solid #ffe4b2;border-radius:100px;background:#f6d89d;color:#181424;font:750 .9rem system-ui,sans-serif;cursor:pointer;box-shadow:0 0 38px #f7c46c42;transition:background .2s,box-shadow .2s}
+button:hover{background:#ffebc9;box-shadow:0 0 48px #f7c46c70}
+button:focus-visible{outline:2px solid white;outline-offset:5px}
+button span{font-size:1.15rem}
+.actions{position:absolute;top:calc(100% + 1rem)} .visit{display:inline-flex;align-items:center;min-height:44px;padding:.65rem 1.15rem;border:1px solid #f5d79b88;border-radius:100px;background:#0c1428e6;color:#fff0cf;font-size:.87rem;font-weight:650;text-decoration:none} .visit:hover{background:#25324a} .visit:focus-visible{outline:2px solid #fff;outline-offset:4px} .title [hidden],.actions[hidden]{display:none}
+@media(max-height:500px){.title{font-size:clamp(2rem,8vh,3.2rem);bottom:calc(100% + .85rem)}}
+@media(prefers-reduced-motion:reduce){button{transition:none}}
+.copyright{position:absolute;inset:auto 1rem max(1rem,env(safe-area-inset-bottom));margin:0;text-align:center;color:#e0e5f1;font-size:.75rem;text-shadow:0 1px 6px #000}
+#intro:not([hidden]){display:grid;justify-items:center;line-height:.97}
+.intro-first,.intro-second{display:block;white-space:nowrap;padding-inline:.22em}
+.intro-second{font-size:.91em;margin-top:.08em}
+.title:has(#intro:not([hidden])){bottom:calc(100% + clamp(1rem,3.5svh,2.5rem))}
+@media(max-height:500px){.title:has(#intro:not([hidden])){bottom:calc(100% + .75rem)}}
+
+body{background:#07091b;font-family:"arial",system-ui,sans-serif}
+.scene{background:radial-gradient(ellipse at 50% 75%,#211c43,transparent 58%),linear-gradient(#07091b,#10152e)}
+.aurora{position:absolute;inset:-24% -12% 25%;z-index:-3;pointer-events:none;opacity:.64;background:radial-gradient(ellipse at 34% 47%,#41e1b65e,transparent 47%),radial-gradient(ellipse at 72% 42%,#7970f170,transparent 47%);transform:rotate(-13deg);transition:opacity .7s,transform .7s}
+.lights-on .aurora{opacity:1;transform:rotate(-8deg) scale(1.12)}
+.scene::after{background:radial-gradient(ellipse at center,#07091b88,transparent 63%),linear-gradient(0deg,#060817ae,transparent 29%)}
+.brand{color:#d9e9f4}.brand span{color:#78f4d1}
+#intro:not([hidden]){font-family:Arial,sans-serif;font-size:clamp(2.6rem,10vw,8rem);line-height:.91;font-weight:700;letter-spacing:-.085em;color:#f4f8ff;text-shadow:0 0 44px #8ac9ff44}
+.intro-second{font-size:.58em;letter-spacing:.18em;text-transform:uppercase;color:#9bf6dd;margin-top:.31em;padding-left:.4em}
+#greeting{color:#eafff8;text-shadow:0 0 34px #5cf5c677,0 4px 20px #000}
+button{background:#a1f6df;border-color:#c5ffef;color:#09251f;box-shadow:0 0 42px #62ebc74d}
+button:hover{background:#d2fff1;box-shadow:0 0 50px #62ebc780}
+.visit{border-color:#acecda88;color:#d3fff3}
+@media(max-height:500px){#intro:not([hidden]){font-size:clamp(1.9rem,10vh,3.6rem)}}
+@media(prefers-reduced-motion:reduce){.aurora{transition:none}}
+
+@media(prefers-reduced-motion:no-preference){
+  .brand{animation:reveal .65s ease-out both}
+  #intro:not([hidden]) .intro-first{animation:reveal .65s .08s ease-out both}
+  #intro:not([hidden]) .intro-second{animation:reveal .65s .21s ease-out both}
+  .center button{animation:reveal .65s .35s ease-out both}
+  #greeting:not([hidden]){display:inline-block;animation:greeting-in .7s cubic-bezier(.2,.75,.25,1) both}
+  .actions:not([hidden]){animation:reveal .45s .24s ease-out both}
+  .aurora{animation:aurora-drift 14s ease-in-out infinite alternate}
+}
+@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
+@keyframes greeting-in{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
+@keyframes aurora-drift{from{background-position:0 50%}to{background-position:100% 50%}}
+.aurora{background-size:135% 110%}
+</style>
 </head>
-
 <body>
-
-  <!-- NAVBAR -->
-
-  <nav class="navbar" id="navbar">
-
-    <div class="nav-wrapper">
-
-      <a href="#" class="logo">ANTIVISUAL ENGINE</a>
-
-      <div class="menu-btn" id="menuBtn">
-        <i class="fa-solid fa-bars"></i>
-      </div>
-
-      <div class="nav-links" id="navLinks">
-        <a href="#home">Home</a>
-        <a href="#features">Engine</a>
-        <a href="#testimonials">Founder</a>
-        <a href="#gallery">Gallery</a>
-        <a href="#contact">Contact</a>
-      </div>
-
-    </div>
-
-  </nav>
-
-  <!-- HERO -->
-
-  <section class="hero" id="home">
-
-    <div class="hero-bg">
-      <img src="img/infinite-loop-02.jpg" alt="Hero Background">
-    </div>
-
-    <div class="hero-overlay"></div>
-
-    <div class="hero-content">
-
-      <div class="hero-tag">
-        POWERED BY AI ANIIMS
-      </div>
-
-      <h1>
-        <!--NEXT GEN<br>-->
-        ANTIVISUAL ENGINE
-      </h1>
-
-      <p>
-        Antivisual Engine is a futuristic AI generation system designed
-        for cinematic image creation, ultra resolution enhancement,
-        video generation and advanced visual experimentation.
-      </p>
-
-      <div class="hero-buttons">
-
-        <a href="https://shamalmilinda.github.io/AI-ANIIMS-IMAGE-PROMPT/" class="btn btn-primary">
-          <i class="fa-solid fa-bolt"></i>
-          Download Image Prompts
-        </a>
-
-        <a href="https://shamalmilinda.github.io/AI-ANIIMS-IMAGE-BUNDLE/" class="btn btn-secondary">
-          <i class="fa-solid fa-images"></i>
-          Download Image Bundles
-        </a>
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- FEATURES -->
-
-  <section id="features">
-
-    <div class="section-title">
-      <span>Engine Details</span>
-      <h2>Core Features</h2>
-    </div>
-
-    <div class="features-grid">
-
-      <div class="feature-card glass">
-        <div class="feature-icon">
-          <i class="fa-solid fa-image"></i>
-        </div>
-
-        <h3>Visual Styles</h3>
-
-        <p>
-          Photography, Illustration, Painting, 3D, Vector,
-          Experimental Art, Concept Design and futuristic visual styles.
-        </p>
-      </div>
-
-      <div class="feature-card glass">
-        <div class="feature-icon">
-          <i class="fa-solid fa-layer-group"></i>
-        </div>
-
-        <h3>Version 37</h3>
-
-        <p>
-          The latest Antivisual Engine version includes enhanced AI
-          rendering performance and advanced image synthesis.
-        </p>
-      </div>
-
-      <div class="feature-card glass">
-        <div class="feature-icon">
-          <i class="fa-solid fa-microchip"></i> 
-        </div>
-
-        <h3>GPU Powered</h3>
-
-        <p>
-          Supports NVIDIA RTX 3050 up to RTX 5090 series graphics cards
-          for ultra fast rendering.
-        </p>
-      </div>
-
-      <div class="feature-card glass">
-        <div class="feature-icon">
-          <i class="fa-solid fa-memory"></i>
-        </div>
-
-        <h3>System Requirements</h3>
-
-        <p>
-          Windows 11, 32GB – 64GB RAM, Storage 400GB - 1TB, DirectX 11/12 support,
-          Intel or AMD quad core processor at 2.5 GHz.
-        </p>
-      </div>
-
-    </div>
-
-  </section>
-
-  <!--model section-->
-
-  <!-- TESTIMONIAL -->
-
-  <section id="testimonials">
-
-    <div class="section-title">
-      <span>Founder</span>
-      <h2>Developer Message</h2>
-    </div>
-
-    <div class="testimonial glass">
-
-      <img src="img/testimonial-img-02.jpg" alt="" class="founder-img">
-
-      <p>
-        My name is Don Shamal Milinda Punchihewa and I am from Sri Lanka.
-        I started creating the Antivisual Engine to push AI creativity
-        into a futuristic direction using advanced visual generation
-        and cinematic AI technologies.
-      </p>
-
-      <span>Shamal Punchihewa.</span><br>
-      <h5>B.Tech Multimedia and Web Technology [UG].</h5>
-      <font size="2">Founder of Visual aniims, Aniims Studio, <br>8D Aniims, AI Aniims.</font><br>
-      <font size="2">Antivisual Engine Designer & Developer.</font>
-      <!--<span>Founder of Visual aniims, Aniims Studio, </span>-->
-
-      
-
-    </div>
-
-  </section>
-
-  <!-- TESTIMONIAL_1 -->
-
-  <section id="testimonials">
-
-    <div class="section-title">
-      <span>ANTIVISUAL ENGINE MODEL</span>
-      <h2>TRAINED MODEL</h2>
-    </div>
-
-    <div class="testimonial glass">
-
-      
-      
-      <img src="img/model.png" alt="" class="founder-img">
-      <span>Model name</span>
-      <h5>Sigma Image Turbo v53</h5>
-      <!--<span>Shamal Punchihewa.</span><br>
-      
-      <font size="2">Founder of Visual aniims, Aniims Studio, <br>8D Aniims, AI Aniims.</font><br>
-      <font size="2">Antivisual Engine Designer & Developer.</font>
-      <span>Founder of Visual aniims, Aniims Studio, </span>
-
-      <p>
-        My name is Don Shamal Milinda Punchihewa
-      </p>-->
-
-    </div>
-
-
-  </section>
-
-  <!--lora section-->
-
-  <!-- TESTIMONIAL_2 -->
-
-  <section id="testimonials">
-
-    <div class="section-title">
-      <span>ANTIVISUAL ENGINE LORAS</span>
-      <h2>TRAINED LORAS</h2>
-    </div>
-
-    <div class="testimonial glass">
-
-      
-      
-      <img src="img/lora_1.jpg" alt="" class="founder-img">
-      <span>Lora name</span>
-      <h5>Lora Turbo vS1-275</h5><br>
-
-      <img src="img/lora_2.jpg" alt="" class="founder-img">
-      <span>Lora name</span>
-      <h5>Lora Turbo vS2-145</h5><br>
-
-      <img src="img/lora_3.jpg" alt="" class="founder-img">
-      <span>Lora name</span>
-      <h5>Lora Turbo vS3-1247</h5>
-      <!--<span>Shamal Punchihewa.</span><br>
-      
-      <font size="2">Founder of Visual aniims, Aniims Studio, <br>8D Aniims, AI Aniims.</font><br>
-      <font size="2">Antivisual Engine Designer & Developer.</font>
-      <span>Founder of Visual aniims, Aniims Studio, </span>
-
-      <p>
-        My name is Don Shamal Milinda Punchihewa
-      </p>-->
-
-    </div>
-
-
-  </section>
-
-  
-
-  <!-- GALLERY -->
-
-  <section id="gallery">
-
-    <div class="section-title">
-      <span>AI Creations</span>
-      <h2>Visual Gallery</h2>
-    </div>
-
-    <div class="gallery-grid">
-
-      <div class="gallery-item glass">
-        <img src="img/gallery-tn-08.jpg" alt="">
-        <div class="gallery-overlay">
-          <h3>Soft Grunge Fashion</h3>
-        </div>
-      </div>
-
-      <div class="gallery-item glass">
-        <img src="img/gallery-tn-02.jpg" alt="">
-        <div class="gallery-overlay">
-          <h3>Futuristic Glam Fashion</h3>
-        </div>
-      </div>
-
-      <div class="gallery-item glass">
-        <img src="img/gallery-tn-03.jpg" alt="">
-        <div class="gallery-overlay">
-          <h3>Dark Aesthetic Fashion</h3>
-        </div>
-      </div>
-
-      <div class="gallery-item glass">
-        <img src="img/gallery-tn-04.jpg" alt="">
-        <div class="gallery-overlay">
-          <h3>Boho Chic Fashion</h3>
-        </div>
-      </div>
-
-      <!--<div class="gallery-item glass">
-        <img src="img/gallery-tn-05.jpg" alt="">
-        <div class="gallery-overlay">
-          <h3>Dreamwave</h3>
-        </div>
-      </div>-->
-
-      <!--<div class="gallery-item glass">
-        <img src="img/gallery-tn-06.jpg" alt="">
-        <div class="gallery-overlay">
-          <h3>Psychobilly</h3>
-        </div>
-      </div>-->
-
-    </div>
-
-  </section>
-
-  
-
-  <!-- CONTACT -->
-
-  <section id="contact">
-
-    <div class="section-title">
-      <span>Get In Touch</span>
-      <h2>Contact Us</h2>
-    </div>
-
-    <div class="contact-wrapper">
-
-      <!--<form class="contact-form glass">
-
-        <input type="text" placeholder="Your Name" required>
-
-        <input type="email" placeholder="Your Email" required>
-
-        <textarea rows="7" placeholder="Your Message"></textarea>
-
-        <button type="submit">
-          Send Message
-        </button>
-
-      </form>-->
-
-      <div class="contact-info">
-
-        <div class="contact-box glass">
-          <i class="fa-solid fa-envelope"></i>
-          <span>visualaniims23@gmail.com</span>
-        </div>
-
-        <div class="contact-box glass">
-          <i class="fa-solid fa-phone"></i>
-          <span>+94 71 307 5604</span>
-        </div>
-
-        <div class="contact-box glass">
-          <i class="fa-solid fa-phone"></i>
-          <span>+94 75 214 3840</span>
-        </div>
-
-        <!--<div class="contact-box glass">
-          <i class="fa-solid fa-phone"></i>
-          <span>Kurunegala, Sri Lanka.</span>
-        </div>-->
-
-      </div>
-
-    </div>
-
-  </section>
-
-  <!-- FOOTER -->
-
-  <footer>
-    © 2026 ANTIVISUAL ENGINE - All Rights Reserved.
-  </footer>
-
-  <!-- JAVASCRIPT -->
-
-  <script>
-
-    const navbar = document.getElementById("navbar");
-    const menuBtn = document.getElementById("menuBtn");
-    const navLinks = document.getElementById("navLinks");
-
-    // NAVBAR EFFECT
-
-    window.addEventListener("scroll",()=>{
-
-      if(window.scrollY > 50){
-        navbar.classList.add("scrolled");
-      }else{
-        navbar.classList.remove("scrolled");
-      }
-
+<main class="scene">
+  <div class="aurora" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>
+  <div class="brand">Antivisual Engine</div>
+  <div class="center">
+    <h1 class="title" aria-live="polite"><span id="intro"><span class="intro-first"></span><span class="intro-second"></span></span><span id="greeting" hidden>Merry Christmas</span></h1>
+    <button type="button" aria-pressed="false">LIGHT ON</button>
+    <div class="actions" hidden><a class="visit" href="main.html">Visit website</a></div>
+  </div>
+  <footer class="copyright">&copy; 2026 Antivisual Engine. All rights reserved.</footer>
+</main>
+<script>
+const canvas = document.querySelector("canvas");
+const ctx = canvas.getContext("2d");
+const button = document.querySelector("button");
+const intro = document.querySelector('#intro');
+const greeting = document.querySelector('#greeting');
+const actions = document.querySelector('.actions');
+const motion = matchMedia("(prefers-reduced-motion: reduce)");
+let width, height, lit = false, frame, litAt = 0;
+const stars = Array.from({length: 180}, () => [Math.random(), Math.random(), Math.random()]);
+const snow = Array.from({length: 75}, () => [Math.random(), Math.random(), Math.random()]);
+const lights = Array.from({length: 62}, () => [Math.random(), Math.random(), Math.random()]).sort((a, b) => b[1] - a[1]);
+
+function glow(x, y, radius, color) {
+  const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
+  gradient.addColorStop(0, color);
+  gradient.addColorStop(1, "transparent");
+  ctx.fillStyle = gradient;
+  ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+}
+
+function dot(x, y, radius, color) {
+  ctx.fillStyle = color;
+  ctx.beginPath();
+  ctx.arc(x, y, radius, 0, Math.PI * 2);
+  ctx.fill();
+}
+
+function pine(x, base, size, color) {
+  ctx.fillStyle = color;
+  ctx.fillRect(x - size * .019, base - size * .13, size * .038, size * .13);
+  for (let tier = 5; tier >= 0; tier--) {
+    const top = base - size + tier * size * .12;
+    const spread = size * (.10 + tier * .029);
+    ctx.beginPath();
+    ctx.moveTo(x, top);
+    ctx.quadraticCurveTo(x + spread * .36, top + size * .20, x + spread, top + size * .30);
+    ctx.quadraticCurveTo(x, top + size * .34, x - spread, top + size * .30);
+    ctx.quadraticCurveTo(x - spread * .36, top + size * .20, x, top);
+    ctx.fill();
+  }
+}
+
+function draw(time) {
+  const seconds = time / 1000;
+  ctx.clearRect(0, 0, width, height);
+  for (const [x, y, s] of stars) {
+    dot(x * width, y * height * .81, .35 + s ** 4, "rgba(231,240,255," + (.19 + s * (.36 + .13 * Math.sin(seconds * (1 + x) + y * 40))) + ")");
+  }
+
+  const moonX = width * .83;
+  const moonY = height * .19;
+  const moon = Math.min(width * .07, height * .055, 44);
+  glow(moonX, moonY, moon * 3.5, "#afc8fd49");
+  dot(moonX, moonY, moon, "#e6eeff");
+  for (const [x, y, s] of stars.slice(0, 23)) {
+    const angle = x * Math.PI * 2;
+    const distance = Math.sqrt(y) * moon * .78;
+    glow(moonX + Math.cos(angle) * distance, moonY + Math.sin(angle) * distance, 2 + s * moon * .19, "#a4b6d449");
+  }
+
+  for (let layer = 0; layer < 3; layer++) {
+    const base = height * (.84 + layer * .068);
+    ctx.fillStyle = ["#222644", "#151a35", "#0a1024"][layer];
+    ctx.beginPath();
+    ctx.moveTo(0, base);
+    for (let x = 0; x <= width + 24; x += 24) {
+      const slope = Math.sin(x / width * 10 + layer) * height * .038;
+      ctx.lineTo(x, base + slope);
+    }
+    ctx.lineTo(width, height);
+    ctx.lineTo(0, height);
+    ctx.fill();
+    stars.slice(layer * 24, layer * 24 + 24).forEach(([x, y]) => {
+      const ground = base + Math.sin(x * 10 + layer) * height * .038;
+      pine(x * width, ground + 8, height * (.045 + y * .16), ["#182b43", "#102137", "#0a1728"][layer]);
     });
+  }
 
-    // MOBILE MENU
+  const treeX = width * (width < 600 ? .78 : .81);
+  const treeBase = height * .94;
+  const treeSize = Math.min(height * .44, width * .85);
+  if (lit) glow(treeX, treeBase - treeSize * .42, treeSize * .72, "#e5a34134");
+  pine(treeX, treeBase, treeSize, "#0a1e29");
 
-    menuBtn.addEventListener("click",()=>{
+  if (lit) {
+    const progress = motion.matches ? 1 : Math.max(0, Math.min(1, (time - litAt) / 1150));
+    for (const [x, y, s] of lights.slice(0, Math.ceil(progress * lights.length))) {
+      const depth = .19 + y * .72;
+      const bulbX = treeX + (x - .5) * depth * treeSize * .43;
+      const bulbY = treeBase - treeSize + depth * treeSize;
+      const radius = 4 + s * 3 + Math.sin(seconds * 1.7 + x * 20) * 1.5;
+      glow(bulbX, bulbY, radius, s > .83 ? "#ff8a7799" : "#ffd481aa");
+      dot(bulbX, bulbY, .7 + s * 1.2, s > .83 ? "#ffc2a6" : "#fff0af");
+    }
+    ctx.globalAlpha = Math.max(0, (progress - .72) / .28);
+    const starY = treeBase - treeSize;
+    glow(treeX, starY, 36, "#ffe3a9bb");
+    ctx.font = "24px Georgia";
+    ctx.textAlign = "center";
+    ctx.textBaseline = "middle";
+    ctx.fillStyle = "#fff4c9";
+    ctx.fillText("✦", treeX, starY);
+    ctx.globalAlpha = 1;
+  }
+  const snowOpacity = lit ? .6 : .38;
+  for (const [x, y, s] of snow) {
+    const depth = s < .55 ? .24 : s < .88 ? .58 : 1;
+    const fall = (y + seconds * (.012 + depth * .055)) % 1;
+    dot(x * width + Math.sin(seconds + y * 25) * (5 + depth * 22), fall * height, .3 + depth * 1.9, "rgba(240,246,255," + snowOpacity * (s * .7 + .3) + ")");
+  }
+}
 
-      navLinks.classList.toggle("active");
+function render(time) {
+  draw(motion.matches ? 0 : time);
+  if (!motion.matches) frame = requestAnimationFrame(render);
+}
 
-    });
+function resize() {
+  const ratio = Math.min(devicePixelRatio || 1, 2);
+  width = canvas.clientWidth;
+  height = canvas.clientHeight;
+  canvas.width = Math.round(width * ratio);
+  canvas.height = Math.round(height * ratio);
+  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
+  draw(motion.matches ? 0 : performance.now());
+}
 
-    // CLOSE MENU
+button.addEventListener("click", () => {
+  lit = !lit;
+  litAt = performance.now();
+  document.querySelector(".scene").classList.toggle("lights-on", lit);
+  button.setAttribute("aria-pressed", String(lit));
+  intro.hidden = lit;
+  greeting.hidden = !lit;
+  actions.hidden = !lit;
+  if (motion.matches) draw(0);
+});
 
-    document.querySelectorAll(".nav-links a").forEach(link=>{
-
-      link.addEventListener("click",()=>{
-
-        navLinks.classList.remove("active");
-
-      });
-
-    });
-
-    // SCROLL REVEAL
-
-    const revealElements = document.querySelectorAll(
-      ".feature-card, .gallery-item, .testimonial, .contact-box, .contact-form"
-    );
-
-    const revealOnScroll = () => {
-
-      revealElements.forEach((el)=>{
-
-        const top = el.getBoundingClientRect().top;
-
-        if(top < window.innerHeight - 100){
-
-          el.style.opacity = "1";
-          el.style.transform = "translateY(0px)";
-
-        }
-
-      });
-
-    };
-
-    revealElements.forEach((el)=>{
-
-      el.style.opacity = "0";
-      el.style.transform = "translateY(40px)";
-      el.style.transition = "all 1s ease";
-
-    });
-
-    window.addEventListener("scroll", revealOnScroll);
-
-    revealOnScroll();
-
-  </script>
-
+addEventListener("resize", resize);
+motion.addEventListener("change", () => {
+  cancelAnimationFrame(frame);
+  render(performance.now());
+});
+resize();
+render(performance.now());
+</script>
 </body>
 </html>
+
