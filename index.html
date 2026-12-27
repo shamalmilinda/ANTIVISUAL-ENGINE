@@ -1,223 +1,143 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="theme-color" content="#070d1d">
-<title>Antivisual Engine</title>
-<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Great+Vibes&amp;family=Space+Grotesk:wght@400;500;700&amp;display=swap"><style>
-*{box-sizing:border-box}
-body{margin:0;font-family:system-ui,sans-serif;color:#fff9ee;background:#070d1d}
-.scene{position:relative;isolation:isolate;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;padding:5rem 1rem;background:radial-gradient(ellipse at 73% 26%,#243657,transparent 58%),linear-gradient(#080d20,#122039 75%,#080e1c)}
-canvas{position:absolute;inset:0;width:100%;height:100%;z-index:-2}
-.scene::after{content:"";position:absolute;inset:0;z-index:-1;pointer-events:none;background:radial-gradient(ellipse at center,#070d20ad 0%,#070d2044 48%,transparent 74%),linear-gradient(0deg,#05091499,transparent 32%)}
-.brand{position:absolute;top:clamp(1.25rem,4vw,3rem);left:clamp(1.25rem,5vw,4.5rem);font-size:.8rem;font-weight:750;letter-spacing:.24em}
-.brand span{color:#f7d99b}
-.center{position:relative;width:min(100%,56rem);display:grid;justify-items:center;text-align:center}
-.title{position:absolute;bottom:calc(100% + clamp(1.25rem,4vh,3rem));width:100%;margin:0;font:400 clamp(2.75rem,8vw,7.75rem)/.9 Georgia,serif;letter-spacing:-.065em;text-shadow:0 5px 25px #0009}
-#intro,#greeting{font:400 clamp(2.8rem,9vw,8rem)/1.12 "Great Vibes","Segoe Script","Brush Script MT",cursive;letter-spacing:0;color:#ffe4ac;text-shadow:0 0 26px #edab5666,0 4px 20px #000} @media(max-height:500px){#intro,#greeting{font-size:clamp(2rem,10vh,4.5rem)}} .title em{display:block;font-weight:400;color:#f5d79b}
-button{display:inline-flex;align-items:center;justify-content:center;gap:.75rem;min-height:56px;padding:.85rem 1.45rem;border:1px solid #ffe4b2;border-radius:100px;background:#f6d89d;color:#181424;font:750 .9rem system-ui,sans-serif;cursor:pointer;box-shadow:0 0 38px #f7c46c42;transition:background .2s,box-shadow .2s}
-button:hover{background:#ffebc9;box-shadow:0 0 48px #f7c46c70}
-button:focus-visible{outline:2px solid white;outline-offset:5px}
-button span{font-size:1.15rem}
-.actions{position:absolute;top:calc(100% + 1rem)} .visit{display:inline-flex;align-items:center;min-height:44px;padding:.65rem 1.15rem;border:1px solid #f5d79b88;border-radius:100px;background:#0c1428e6;color:#fff0cf;font-size:.87rem;font-weight:650;text-decoration:none} .visit:hover{background:#25324a} .visit:focus-visible{outline:2px solid #fff;outline-offset:4px} .title [hidden],.actions[hidden]{display:none}
-@media(max-height:500px){.title{font-size:clamp(2rem,8vh,3.2rem);bottom:calc(100% + .85rem)}}
-@media(prefers-reduced-motion:reduce){button{transition:none}}
-.copyright{position:absolute;inset:auto 1rem max(1rem,env(safe-area-inset-bottom));margin:0;text-align:center;color:#e0e5f1;font-size:.75rem;text-shadow:0 1px 6px #000}
-#intro:not([hidden]){display:grid;justify-items:center;line-height:.97}
-.intro-first,.intro-second{display:block;white-space:nowrap;padding-inline:.22em}
-.intro-second{font-size:.91em;margin-top:.08em}
-.title:has(#intro:not([hidden])){bottom:calc(100% + clamp(1rem,3.5svh,2.5rem))}
-@media(max-height:500px){.title:has(#intro:not([hidden])){bottom:calc(100% + .75rem)}}
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="theme-color" content="#090806">
+<meta name="description" content="Welcome 2027 with ANIIMS FAMILY. A new year, a new beginning.">
+<title>ANTIVISUAL ENGINE</title>
+<style>
+:root{--gold:#eac46c;--cream:#fff2d1;--muted:#b9a98a;--bg:#090806}
+*{box-sizing:border-box}html{color-scheme:dark}body{margin:0;min-height:100svh;background:var(--bg);color:var(--cream);font-family:Arial,Helvetica,sans-serif;overflow-x:hidden}
+button,a{-webkit-tap-highlight-color:transparent}button{font:inherit;cursor:pointer}a{color:inherit;text-decoration:none}a:focus-visible,button:focus-visible{outline:2px solid #fff0ac;outline-offset:5px}
+.scene{position:fixed;inset:0;pointer-events:none;background:radial-gradient(ellipse at 50% 52%,#30200b 0%,#140e08 35%,#090806 72%);z-index:-3}
+.scene:after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse at 50% 55%,transparent 42%,#0009 100%)}
+#fireworks{position:fixed;inset:0;width:100%;height:100%;pointer-events:none;z-index:-2}
+.orbit{position:fixed;top:49%;left:50%;width:min(88vw,800px);aspect-ratio:1;transform:translate(-50%,-50%);border:1px solid #be90442c;border-radius:50%;pointer-events:none;z-index:-1;box-shadow:0 0 90px #e7ad2910,inset 0 0 70px #e7ad2910}
+.orbit:before,.orbit:after{content:"";position:absolute;inset:5%;border:1px solid #dfb45b19;border-radius:50%}.orbit:after{inset:-5%;border-style:dashed;opacity:.65}
+.shell{width:min(1120px,calc(100% - 64px));min-height:100svh;margin:auto;display:flex;flex-direction:column}
+header{display:flex;align-items:center;justify-content:space-between;padding:28px 0;border-bottom:1px solid #d4ad5e26;gap:16px}
+.brand{display:flex;align-items:center;gap:12px;font-size:13px;font-weight:700;letter-spacing:.22em}
 
-body{background:#07091b;font-family:"arial",system-ui,sans-serif}
-.scene{background:radial-gradient(ellipse at 50% 75%,#211c43,transparent 58%),linear-gradient(#07091b,#10152e)}
-.aurora{position:absolute;inset:-24% -12% 25%;z-index:-3;pointer-events:none;opacity:.64;background:radial-gradient(ellipse at 34% 47%,#41e1b65e,transparent 47%),radial-gradient(ellipse at 72% 42%,#7970f170,transparent 47%);transform:rotate(-13deg);transition:opacity .7s,transform .7s}
-.lights-on .aurora{opacity:1;transform:rotate(-8deg) scale(1.12)}
-.scene::after{background:radial-gradient(ellipse at center,#07091b88,transparent 63%),linear-gradient(0deg,#060817ae,transparent 29%)}
-.brand{color:#d9e9f4}.brand span{color:#78f4d1}
-#intro:not([hidden]){font-family:Arial,sans-serif;font-size:clamp(2.6rem,10vw,8rem);line-height:.91;font-weight:700;letter-spacing:-.085em;color:#f4f8ff;text-shadow:0 0 44px #8ac9ff44}
-.intro-second{font-size:.58em;letter-spacing:.18em;text-transform:uppercase;color:#9bf6dd;margin-top:.31em;padding-left:.4em}
-#greeting{color:#eafff8;text-shadow:0 0 34px #5cf5c677,0 4px 20px #000}
-button{background:#a1f6df;border-color:#c5ffef;color:#09251f;box-shadow:0 0 42px #62ebc74d}
-button:hover{background:#d2fff1;box-shadow:0 0 50px #62ebc780}
-.visit{border-color:#acecda88;color:#d3fff3}
-@media(max-height:500px){#intro:not([hidden]){font-size:clamp(1.9rem,10vh,3.6rem)}}
-@media(prefers-reduced-motion:reduce){.aurora{transition:none}}
-
-@media(prefers-reduced-motion:no-preference){
-  .brand{animation:reveal .65s ease-out both}
-  #intro:not([hidden]) .intro-first{animation:reveal .65s .08s ease-out both}
-  #intro:not([hidden]) .intro-second{animation:reveal .65s .21s ease-out both}
-  .center button{animation:reveal .65s .35s ease-out both}
-  #greeting:not([hidden]){display:inline-block;animation:greeting-in .7s cubic-bezier(.2,.75,.25,1) both}
-  .actions:not([hidden]){animation:reveal .45s .24s ease-out both}
-  .aurora{animation:aurora-drift 14s ease-in-out infinite alternate}
-}
-@keyframes reveal{from{opacity:0;transform:translateY(12px)}to{opacity:1;transform:translateY(0)}}
-@keyframes greeting-in{from{opacity:0;transform:translateY(10px) scale(.94)}to{opacity:1;transform:translateY(0) scale(1)}}
-@keyframes aurora-drift{from{background-position:0 50%}to{background-position:100% 50%}}
-.aurora{background-size:135% 110%}
+.motion{border:1px solid #c4a05a48;background:#150f09aa;color:var(--cream);border-radius:30px;padding:10px 15px;font-size:12px;display:flex;align-items:center;gap:8px}.motion:hover{border-color:var(--gold)}.dot{height:7px;width:7px;border-radius:50%;background:#f5cf76;box-shadow:0 0 10px #f5cf76}.motion[aria-pressed="false"] .dot{background:#8c806b;box-shadow:none}
+main{flex:1;display:grid;place-items:center;text-align:center;padding:52px 0 56px}
+.hero{width:min(100%,760px);position:relative}
+.eyebrow{display:flex;align-items:center;justify-content:center;gap:15px;color:#e9c77f;text-transform:uppercase;font-size:12px;letter-spacing:.35em;font-weight:600}.eyebrow:before,.eyebrow:after{content:"";width:42px;height:1px;background:linear-gradient(90deg,transparent,#dbb767)}.eyebrow:after{transform:rotate(180deg)}
+h1{margin:19px 0 0;font-family:Georgia,'Times New Roman',serif;font-size:clamp(2rem,5vw,4rem);font-weight:400;letter-spacing:-.025em;line-height:1.05}
+.year{font-family:Georgia,'Times New Roman',serif;display:block;font-size:clamp(110px,25vw,276px);font-weight:400;line-height:.87;letter-spacing:-.085em;padding-right:.075em;margin:22px 0 25px;background:linear-gradient(180deg,#fff7d9 5%,#d6a445 35%,#fff0bd 53%,#a36c20 90%);-webkit-background-clip:text;background-clip:text;color:transparent;filter:drop-shadow(0 7px 22px #ffbb4333);animation:glow 5s ease-in-out infinite alternate}
+@keyframes glow{to{filter:drop-shadow(0 8px 34px #ffbb4366)}}
+.message{font-size:15px;line-height:1.7;max-width:470px;margin:0 auto;color:#d5c7aa}
+.countdown{display:grid;grid-template-columns:repeat(4,1fr);gap:9px;max-width:520px;margin:35px auto 0}.unit{background:linear-gradient(160deg,#38291480,#0b0906b0);border:1px solid #d9aa5845;border-radius:8px;padding:16px 5px 13px;backdrop-filter:blur(8px)}.number{display:block;font-size:clamp(28px,6vw,44px);font-family:Georgia,serif;font-variant-numeric:tabular-nums;line-height:1.1;color:#ffe6a2}.label{display:block;text-transform:uppercase;letter-spacing:.17em;font-size:10px;color:var(--muted);margin-top:8px}
+.time-note{font-size:11px;color:#baaa8b;margin:13px 0 0;letter-spacing:.05em}
+.actions{display:flex;justify-content:center;flex-wrap:wrap;gap:12px;margin:29px 0 0}.primary,.secondary{min-height:46px;padding:0 22px;border-radius:4px;display:inline-flex;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:700;transition:transform .2s,box-shadow .2s}.primary{background:linear-gradient(120deg,#f9dfa0,#c0913b);color:#180f05;border:1px solid #f1d38c;box-shadow:0 4px 24px #e6b34a28}.secondary{border:1px solid #b68c485f;color:#f3d99b;background:#120e08b0}.primary:hover,.secondary:hover{transform:translateY(-2px);box-shadow:0 7px 25px #e5b14d30}
+footer{border-top:1px solid #d4ad5e26;display:flex;justify-content:space-between;gap:12px;padding:22px 0;font-size:11px;color:#a7977d;letter-spacing:.08em}footer a:hover{color:var(--gold)}
+[hidden]{display:none!important}.celebrate{font-family:Georgia,serif;font-size:clamp(24px,5vw,40px);color:#ffe2a1;margin:30px auto 0;line-height:1.25}.celebrate small{display:block;font-family:Arial,sans-serif;font-size:12px;color:#cbbb9e;margin-top:10px}
+body.paused .year{animation:none}
+@media(max-width:550px){.shell{width:calc(100% - 36px)}header{padding:18px 0}.brand{font-size:11px;letter-spacing:.12em;gap:8px}.motion{font-size:11px;padding:9px 11px}main{padding:50px 0 45px}.eyebrow{font-size:9px;letter-spacing:.22em;gap:9px}.eyebrow:before,.eyebrow:after{width:24px}.year{margin:22px 0 21px}.message{font-size:14px}.countdown{gap:6px;margin-top:27px}.unit{padding:13px 2px 11px}.label{font-size:9px;letter-spacing:.06em}.actions{gap:8px}.primary,.secondary{padding:0 13px;font-size:12px}footer{font-size:10px;flex-wrap:wrap}.orbit{width:110vw}}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 </head>
 <body>
-<main class="scene">
-  <div class="aurora" aria-hidden="true"></div><canvas aria-hidden="true"></canvas>
-  <div class="brand">Antivisual Engine</div>
-  <div class="center">
-    <h1 class="title" aria-live="polite"><span id="intro"><span class="intro-first"></span><span class="intro-second"></span></span><span id="greeting" hidden>Merry Christmas</span></h1>
-    <button type="button" aria-pressed="false">LIGHT ON</button>
-    <div class="actions" hidden><a class="visit" href="main.html">Visit website</a></div>
-  </div>
-  <footer class="copyright">&copy; 2026 Antivisual Engine. All rights reserved.</footer>
+<div class="scene" aria-hidden="true"></div>
+<canvas id="fireworks" aria-hidden="true"></canvas>
+<div class="orbit" aria-hidden="true"></div>
+<div class="shell">
+<header>
+<a class="brand" href="https://shamalmilinda.github.io/ANIIMS-FAMILY/">ANTIVISUAL ENGINE</a>
+<button class="motion" id="motion" type="button" aria-pressed="true"><span class="dot" aria-hidden="true"></span><span id="motion-label">Motion on</span></button>
+</header>
+<main>
+<section class="hero" aria-label="New Year 2027">
+<div class="eyebrow" id="eyebrow">A new beginning</div>
+<h1 id="headline">The countdown to</h1>
+<div class="year" aria-label="2027">2027</div>
+<p class="message" id="message">May the year ahead bring new opportunities, unforgettable moments and endless possibilities.</p>
+<div class="countdown" id="countdown" role="timer" aria-label="Time until 2027">
+<div class="unit"><span class="number" id="days">--</span><span class="label">Days</span></div>
+<div class="unit"><span class="number" id="hours">--</span><span class="label">Hours</span></div>
+<div class="unit"><span class="number" id="minutes">--</span><span class="label">Minutes</span></div>
+<div class="unit"><span class="number" id="seconds">--</span><span class="label">Seconds</span></div>
+</div>
+<p class="time-note" id="time-note">1 January 2027 · Midnight in Sri Lanka (UTC+05:30)</p>
+<div id="celebration" class="celebrate" hidden>Here's to a brilliant new year.<small>With best wishes from ANIIMS FAMILY.</small></div>
+<div class="actions">
+<a class="primary" href="https://shamalmilinda.github.io/ANTIVISUAL-ENGINE/main.html">Visit Main Website <span aria-hidden="true">↗</span></a>
+<button class="secondary" id="preview" type="button">Preview celebration <span aria-hidden="true">✦</span></button>
+</div>
+</section>
 </main>
+<footer><span>© 2027 ANTIVISUAL ENGINE</span><span>Happy New Year to you and yours.</span></footer>
+</div>
 <script>
-const canvas = document.querySelector("canvas");
-const ctx = canvas.getContext("2d");
-const button = document.querySelector("button");
-const intro = document.querySelector('#intro');
-const greeting = document.querySelector('#greeting');
-const actions = document.querySelector('.actions');
-const motion = matchMedia("(prefers-reduced-motion: reduce)");
-let width, height, lit = false, frame, litAt = 0;
-const stars = Array.from({length: 180}, () => [Math.random(), Math.random(), Math.random()]);
-const snow = Array.from({length: 75}, () => [Math.random(), Math.random(), Math.random()]);
-const lights = Array.from({length: 62}, () => [Math.random(), Math.random(), Math.random()]).sort((a, b) => b[1] - a[1]);
-
-function glow(x, y, radius, color) {
-  const gradient = ctx.createRadialGradient(x, y, 0, x, y, radius);
-  gradient.addColorStop(0, color);
-  gradient.addColorStop(1, "transparent");
-  ctx.fillStyle = gradient;
-  ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+(() => {
+const target = Date.parse('2027-01-01T00:00:00+05:30');
+const $ = id => document.getElementById(id);
+const canvas = $('fireworks'), ctx = canvas.getContext('2d');
+const reduced = matchMedia('(prefers-reduced-motion: reduce)');
+let motion = !reduced.matches, preview = false, completed = false, celebrating = false;
+let width=0,height=0,frame=0,lastBurst=0,lastTime=0,particles=[],stars=[];
+const random=(min,max)=>min+Math.random()*(max-min);
+function resize(){
+ const dpr=Math.min(devicePixelRatio||1,2);
+ width=innerWidth;height=innerHeight;
+ canvas.width=Math.round(width*dpr);canvas.height=Math.round(height*dpr);
+ ctx.setTransform(dpr,0,0,dpr,0,0);
+ stars=Array.from({length:Math.min(160,Math.floor(width*height/9500))},()=>({x:Math.random()*width,y:Math.random()*height,r:random(.45,1.65),p:random(0,6.28),a:random(.1,.7)}));
+ if(!motion) draw(0,false);
 }
-
-function dot(x, y, radius, color) {
-  ctx.fillStyle = color;
-  ctx.beginPath();
-  ctx.arc(x, y, radius, 0, Math.PI * 2);
-  ctx.fill();
+function burst(x,y,strong=false){
+ if(!motion)return;
+ const colors=['#fff3c4','#ffd580','#e6ae4c','#b57a2c','#fff9e9'];
+ const count=strong?110:60;
+ for(let i=0;i<count;i++){
+  const angle=random(0,Math.PI*2),speed=random(.6,strong?5.8:3.8);
+  particles.push({x,y,px:x,py:y,vx:Math.cos(angle)*speed,vy:Math.sin(angle)*speed,life:random(62,115),max:115,c:colors[Math.floor(random(0,colors.length))],r:random(.65,1.6)});
+ }
+ if(particles.length>1000)particles.splice(0,particles.length-1000);
 }
-
-function pine(x, base, size, color) {
-  ctx.fillStyle = color;
-  ctx.fillRect(x - size * .019, base - size * .13, size * .038, size * .13);
-  for (let tier = 5; tier >= 0; tier--) {
-    const top = base - size + tier * size * .12;
-    const spread = size * (.10 + tier * .029);
-    ctx.beginPath();
-    ctx.moveTo(x, top);
-    ctx.quadraticCurveTo(x + spread * .36, top + size * .20, x + spread, top + size * .30);
-    ctx.quadraticCurveTo(x, top + size * .34, x - spread, top + size * .30);
-    ctx.quadraticCurveTo(x - spread * .36, top + size * .20, x, top);
-    ctx.fill();
+function draw(t,animate){
+ ctx.clearRect(0,0,width,height);
+ for(const s of stars){ctx.globalAlpha=s.a*(animate?.65+.35*Math.sin(t*.001+s.p):.7);ctx.fillStyle='#ffe2a0';ctx.beginPath();ctx.arc(s.x,s.y,s.r,0,Math.PI*2);ctx.fill()}
+ if(animate){
+  const dt=Math.min(2,Math.max(.3,(t-(lastTime||t-16.7))/16.7));lastTime=t;
+  if(t-lastBurst>(celebrating?550:2400)){
+   const side=Math.random()<.5;burst(width*(side?random(.06,.26):random(.74,.94)),height*random(.13,.52),celebrating);lastBurst=t;
   }
+  ctx.globalCompositeOperation='lighter';
+  for(const p of particles){p.px=p.x;p.py=p.y;p.vx*=Math.pow(.985,dt);p.vy=p.vy*Math.pow(.985,dt)+.025*dt;p.x+=p.vx*dt;p.y+=p.vy*dt;p.life-=dt;ctx.globalAlpha=Math.min(1,Math.max(0,p.life/35))*.88;ctx.strokeStyle=p.c;ctx.lineWidth=p.r;ctx.beginPath();ctx.moveTo(p.px,p.py);ctx.lineTo(p.x,p.y);ctx.stroke()}
+  particles=particles.filter(p=>p.life>0);ctx.globalCompositeOperation='source-over';
+ }
+ ctx.globalAlpha=1;
 }
-
-function draw(time) {
-  const seconds = time / 1000;
-  ctx.clearRect(0, 0, width, height);
-  for (const [x, y, s] of stars) {
-    dot(x * width, y * height * .81, .35 + s ** 4, "rgba(231,240,255," + (.19 + s * (.36 + .13 * Math.sin(seconds * (1 + x) + y * 40))) + ")");
-  }
-
-  const moonX = width * .83;
-  const moonY = height * .19;
-  const moon = Math.min(width * .07, height * .055, 44);
-  glow(moonX, moonY, moon * 3.5, "#afc8fd49");
-  dot(moonX, moonY, moon, "#e6eeff");
-  for (const [x, y, s] of stars.slice(0, 23)) {
-    const angle = x * Math.PI * 2;
-    const distance = Math.sqrt(y) * moon * .78;
-    glow(moonX + Math.cos(angle) * distance, moonY + Math.sin(angle) * distance, 2 + s * moon * .19, "#a4b6d449");
-  }
-
-  for (let layer = 0; layer < 3; layer++) {
-    const base = height * (.84 + layer * .068);
-    ctx.fillStyle = ["#222644", "#151a35", "#0a1024"][layer];
-    ctx.beginPath();
-    ctx.moveTo(0, base);
-    for (let x = 0; x <= width + 24; x += 24) {
-      const slope = Math.sin(x / width * 10 + layer) * height * .038;
-      ctx.lineTo(x, base + slope);
-    }
-    ctx.lineTo(width, height);
-    ctx.lineTo(0, height);
-    ctx.fill();
-    stars.slice(layer * 24, layer * 24 + 24).forEach(([x, y]) => {
-      const ground = base + Math.sin(x * 10 + layer) * height * .038;
-      pine(x * width, ground + 8, height * (.045 + y * .16), ["#182b43", "#102137", "#0a1728"][layer]);
-    });
-  }
-
-  const treeX = width * (width < 600 ? .78 : .81);
-  const treeBase = height * .94;
-  const treeSize = Math.min(height * .44, width * .85);
-  if (lit) glow(treeX, treeBase - treeSize * .42, treeSize * .72, "#e5a34134");
-  pine(treeX, treeBase, treeSize, "#0a1e29");
-
-  if (lit) {
-    const progress = motion.matches ? 1 : Math.max(0, Math.min(1, (time - litAt) / 1150));
-    for (const [x, y, s] of lights.slice(0, Math.ceil(progress * lights.length))) {
-      const depth = .19 + y * .72;
-      const bulbX = treeX + (x - .5) * depth * treeSize * .43;
-      const bulbY = treeBase - treeSize + depth * treeSize;
-      const radius = 4 + s * 3 + Math.sin(seconds * 1.7 + x * 20) * 1.5;
-      glow(bulbX, bulbY, radius, s > .83 ? "#ff8a7799" : "#ffd481aa");
-      dot(bulbX, bulbY, .7 + s * 1.2, s > .83 ? "#ffc2a6" : "#fff0af");
-    }
-    ctx.globalAlpha = Math.max(0, (progress - .72) / .28);
-    const starY = treeBase - treeSize;
-    glow(treeX, starY, 36, "#ffe3a9bb");
-    ctx.font = "24px Georgia";
-    ctx.textAlign = "center";
-    ctx.textBaseline = "middle";
-    ctx.fillStyle = "#fff4c9";
-    ctx.fillText("✦", treeX, starY);
-    ctx.globalAlpha = 1;
-  }
-  const snowOpacity = lit ? .6 : .38;
-  for (const [x, y, s] of snow) {
-    const depth = s < .55 ? .24 : s < .88 ? .58 : 1;
-    const fall = (y + seconds * (.012 + depth * .055)) % 1;
-    dot(x * width + Math.sin(seconds + y * 25) * (5 + depth * 22), fall * height, .3 + depth * 1.9, "rgba(240,246,255," + snowOpacity * (s * .7 + .3) + ")");
-  }
+function loop(t){draw(t,true);frame=requestAnimationFrame(loop)}
+function setMotion(value){
+ motion=value;document.body.classList.toggle('paused',!motion);$('motion').setAttribute('aria-pressed',String(motion));$('motion-label').textContent=motion?'Motion on':'Motion off';
+ cancelAnimationFrame(frame);particles=[];lastTime=0;lastBurst=0;
+ if(motion)frame=requestAnimationFrame(loop);else draw(0,false);
 }
-
-function render(time) {
-  draw(motion.matches ? 0 : time);
-  if (!motion.matches) frame = requestAnimationFrame(render);
+function renderCelebration(){
+ const active=completed||preview, changed=active!==celebrating;celebrating=active;
+ $('headline').textContent=active?'Happy New Year':'The countdown to';
+ $('eyebrow').textContent=active?'Welcome to 2027':'A new beginning';
+ $('countdown').hidden=active;$('time-note').hidden=active;$('celebration').hidden=!active;
+ $('preview').hidden=completed;
+ $('preview').textContent=preview?'Back to countdown':'Preview celebration ✦';
+ $('celebration').querySelector('small').textContent=preview&&!completed?'Celebration preview · the live countdown continues.':'With best wishes from ANIIMS FAMILY.';
+ if(changed&&active&&motion){burst(width*.2,height*.28,true);burst(width*.8,height*.34,true);burst(width*.5,height*.12,true)}
 }
-
-function resize() {
-  const ratio = Math.min(devicePixelRatio || 1, 2);
-  width = canvas.clientWidth;
-  height = canvas.clientHeight;
-  canvas.width = Math.round(width * ratio);
-  canvas.height = Math.round(height * ratio);
-  ctx.setTransform(ratio, 0, 0, ratio, 0, 0);
-  draw(motion.matches ? 0 : performance.now());
+function tick(now=Date.now()){
+ const remaining=Math.max(0,Math.ceil((target-now)/1000));
+ completed=remaining===0;
+ const values=[Math.floor(remaining/86400),Math.floor(remaining/3600)%24,Math.floor(remaining/60)%60,remaining%60];
+ ['days','hours','minutes','seconds'].forEach((id,i)=>$(id).textContent=String(values[i]).padStart(2,'0'));
+ renderCelebration();
 }
-
-button.addEventListener("click", () => {
-  lit = !lit;
-  litAt = performance.now();
-  document.querySelector(".scene").classList.toggle("lights-on", lit);
-  button.setAttribute("aria-pressed", String(lit));
-  intro.hidden = lit;
-  greeting.hidden = !lit;
-  actions.hidden = !lit;
-  if (motion.matches) draw(0);
-});
-
-addEventListener("resize", resize);
-motion.addEventListener("change", () => {
-  cancelAnimationFrame(frame);
-  render(performance.now());
-});
-resize();
-render(performance.now());
+$('motion').addEventListener('click',()=>setMotion(!motion));
+$('preview').addEventListener('click',()=>{preview=!preview;renderCelebration()});
+reduced.addEventListener?.('change',e=>setMotion(!e.matches));
+addEventListener('resize',resize,{passive:true});
+resize();setMotion(motion);tick();setInterval(tick,250);
+})();
 </script>
 </body>
 </html>
-
